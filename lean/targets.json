@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133725-F028-irvine-least-maximal-digit-sum-base",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n>8$, let $s_b(n)$ be the sum of the digits of $n$ in base $b$, where $b$ ranges over the integers with $1<b<n$. Let $a(n)$ be the smallest such base at which $s_b(n)$ attains its maximum. Prove that\n\n$$a(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil.$$",
+          "title": "Irvine’s conjecture on the least base maximizing the digit sum (OEIS A394431)",
+          "value": "The formula gives the least maximizing base in closed form even as the range of bases grows with $n$."
+        },
+        "zh": {
+          "statement": "对每个大于 $8$ 的整数 $n$，设 $s_b(n)$ 为 $n$ 的 $b$ 进制数位和，其中底数 $b$ 是满足 $1<b<n$ 的整数。令 $a(n)$ 为使 $s_b(n)$ 达到最大值的最小底数。证明\n\n$$a(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil.$$",
+          "title": "Irvine 关于使数位和最大的最小进制底数的猜想（OEIS A394431）",
+          "value": "参与比较的底数随 $n$ 增多，这条公式直接给出达到最大数位和的最小底数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sean A. Irvine"
+        ],
+        "locator": "OEIS A394431, FORMULA (%F), “Conjecture: a(n) = ceiling((n+1)/2) for n>8.” The sequence name (%N) defines a(n).",
+        "path": "README.md",
+        "prior_credit": "Jean-Marc Rebert defined the sequence. Sean A. Irvine proposed the formula. TrureTuring formalized a proof for every natural number n > 8 in D5.S1.Digit.MaxDigitSumBase.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "91d8ce89ac339201beb0a429474f5a46a7957489",
+        "sha256": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183"
+      },
+      "state": "preparing",
+      "target_digest": "65c9a06e891062962d781ca80872c0ebb20b2ebcece28995f0196ca122c0dbc4"
+    }
+  }
 }
