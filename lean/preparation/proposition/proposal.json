@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n>8$, let $s_b(n)$ be the sum of the digits of $n$ in base $b$",
+      "id": "input-range",
+      "lean_fragment": "∀ n : ℕ, 8 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $s_b(n)$ be the sum of the digits of $n$ in base $b$, where $b$ ranges over the integers with $1<b<n$.",
+      "id": "digit-sum-and-base-domain",
+      "lean_fragment": "let digitSum (c : ℕ) := (Nat.digits c n).sum\n    1 < b ∧ b < n ∧\n      (∀ c : ℕ, 1 < c → c < n → digitSum c ≤ digitSum b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil.$$",
+      "id": "ceiling-and-admissibility",
+      "lean_fragment": "let b := ⌈((n + 1 : ℕ) : ℚ) / 2⌉₊\n    let digitSum (c : ℕ) := (Nat.digits c n).sum\n    1 < b ∧ b < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the smallest such base at which $s_b(n)$ attains its maximum.",
+      "id": "maximality",
+      "lean_fragment": "(∀ c : ℕ, 1 < c → c < n → digitSum c ≤ digitSum b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the smallest such base at which $s_b(n)$ attains its maximum. Prove that",
+      "id": "least-maximizer",
+      "lean_fragment": "∀ c : ℕ, 1 < c → c < b → digitSum c < digitSum b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91d8ce89ac339201beb0a429474f5a46a7957489",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the ceiling base, its admissibility, global maximality, and the strict comparison with every smaller admissible base that identifies the first maximizer.",
+      "credit": "Jean-Marc Rebert defined OEIS A394431 on 20 March 2026. Sean A. Irvine proposed the formula on 25 March 2026. TrureTuring supplies the separately cited formal proof.",
+      "motivation": "The conjecture gives a closed formula for the first base that maximizes the digit sum while the number of eligible bases grows with the input.",
+      "statement": "For each integer $n>8$, let $s_b(n)$ be the sum of the digits of $n$ in base $b$, where $b$ ranges over the integers with $1<b<n$. Let $a(n)$ be the smallest such base at which $s_b(n)$ attains its maximum. Prove that\n\n$$a(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil.$$",
+      "title": "Irvine’s conjecture on the least base maximizing the digit sum (OEIS A394431)"
+    },
+    "zh": {
+      "contribution": "冻结目标明确给出向上取整后的底数，并要求它在允许范围内、达到全局最大值，且所有更小的允许底数都取得严格较小的数位和。",
+      "credit": "Jean-Marc Rebert 于 2026 年 3 月 20 日定义 OEIS A394431，Sean A. Irvine 于 2026 年 3 月 25 日提出公式。已有形式化证明来自另行引用的 TrureTuring。",
+      "motivation": "参与比较的进制底数随输入整数增多。这个猜想给出了首次达到最大数位和的底数的闭式公式。",
+      "statement": "对每个大于 $8$ 的整数 $n$，设 $s_b(n)$ 为 $n$ 的 $b$ 进制数位和，其中底数 $b$ 是满足 $1<b<n$ 的整数。令 $a(n)$ 为使 $s_b(n)$ 达到最大值的最小底数。证明\n\n$$a(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil.$$",
+      "title": "Irvine 关于使数位和最大的最小进制底数的猜想（OEIS A394431）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133725-F028-irvine-least-maximal-digit-sum-base",
+  "review_scope": {
+    "boundary_cases": "The strict n > 8 excludes n = 8, where the listed a(8) is 3 and the formula would give 5. The first covered input is n = 9. Both 1 and n are excluded as bases, and a(1) = a(2) = 1 is outside scope.",
+    "correspondence": {
+      "conclusion": "The candidate is an admissible base, every admissible base has digit sum at most that of the candidate, and every admissible base smaller than the candidate has strictly smaller digit sum.",
+      "correspondence": "The three obligations together say the candidate is the least maximizer defining a(n). In the reverse direction the least-maximizer equality gives all three obligations, including strictness below the candidate because any smaller equal value would also maximize.",
+      "definitions": "For each eligible base c, the frozen Lean term (Nat.digits c n).sum is the sum of the base-c digits of n. The candidate b is the natural-valued ceiling of the rational quotient (n+1)/2.",
+      "hypotheses": "The input is universally quantified with the strict hypothesis 8 < n. Comparisons of digit sums have c natural and 1 < c, with c < n for the global comparison and c < b for the smaller-base comparison.",
+      "reviewer": "site-review-zQOaQ6CdzrZEYjTqLIFmT4__Zl4iheNMsPHE8QoXcbA",
+      "scope": "The universal formula covers every integer n > 8 and has the same scope as the single conjecture in the OEIS entry. The positive target registers the conjectured equality for proof.",
+      "source_statement": "OEIS A394431, FORMULA (%F), gives “Conjecture: a(n) = ceiling((n+1)/2) for n>8.” The sequence name (%N) defines a(n) as the smallest base in 1 < b < n attaining the largest digit sum."
+    },
+    "dependencies": "The frozen target uses the imported Mathlib digit, natural-ceiling, and rational-floor infrastructure. The fixed TrureTuring theorem is used in the separate Solution.lean citation.",
+    "domains": "The prose integer domains and Lean natural-number domains agree under n > 8 and the strict lower bound 1 for bases. Digit sums are natural-valued and the division inside the ceiling is rational.",
+    "nonvacuity": "The base interval contains 2 for every n > 8 and is finite. At the first covered input n = 9, the proposed ceiling base is 5, inside the range. The target includes the candidate's admissibility as an obligation for every covered n.",
+    "preparer": "site-publication-91d8ce89ac339201beb0a429474f5a46a7957489",
+    "reviewer": "site-review-zQOaQ6CdzrZEYjTqLIFmT4__Zl4iheNMsPHE8QoXcbA",
+    "source_sha256": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183",
+    "target_digest": "65c9a06e891062962d781ca80872c0ebb20b2ebcece28995f0196ca122c0dbc4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sean A. Irvine"
+    ],
+    "locator": "OEIS A394431, FORMULA (%F), “Conjecture: a(n) = ceiling((n+1)/2) for n>8.” The sequence name (%N) defines a(n).",
+    "path": "README.md",
+    "prior_credit": "Jean-Marc Rebert defined the sequence. Sean A. Irvine proposed the formula. TrureTuring formalized a proof for every natural number n > 8 in D5.S1.Digit.MaxDigitSumBase.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "91d8ce89ac339201beb0a429474f5a46a7957489",
+    "sha256": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183"
+  },
+  "source_digest": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183",
+  "sources": {
+    "README.md": {
+      "sha256": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Algebra.Order.Floor.Semiring\nimport Mathlib.Data.Rat.Floor\n\n/-- Irvine's formula for the least base maximizing the digit sum in OEIS A394431. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 8 < n →\n    let b := ⌈((n + 1 : ℕ) : ℚ) / 2⌉₊\n    let digitSum (c : ℕ) := (Nat.digits c n).sum\n    1 < b ∧ b < n ∧\n      (∀ c : ℕ, 1 < c → c < n → digitSum c ≤ digitSum b) ∧\n      ∀ c : ℕ, 1 < c → c < b → digitSum c < digitSum b\n",
+    "state": "preparing",
+    "target_digest": "65c9a06e891062962d781ca80872c0ebb20b2ebcece28995f0196ca122c0dbc4"
+  },
+  "target_id": "proposition"
+}
