@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first allowed value is n = 9. OEIS lists a(8) = 3, while the ceiling formula at 8 gives 5. The sequence conventions at 1 and 2 also lie below the threshold.",
+      "clause": "input-range",
+      "conclusion": "For every such n the same ceiling-based least-maximizer claim is required, with the candidate and comparison obligations depending on that n.",
+      "definitions": "The displayed n is the integer whose digits are summed. The natural number n in Lean represents exactly the integers subject to n > 8.",
+      "dependencies": "The input uses the natural-number type and strict order. The digit and ceiling definitions used in the consequent come from the frozen Mathlib imports.",
+      "hypotheses": "The strict hypothesis 8 < n is the OEIS condition n>8, with no parity restriction and no finite upper bound.",
+      "nonvacuity": "There are covered values beginning with n = 9, and at each covered value the base 2 belongs to the admissible interval.",
+      "quantifiers": "The source and frozen prose apply the formula to every n above 8. The quantifier binds n outside the implication and each base comparison.",
+      "scope_and_credit": "The threshold and universal formula belong to Irvine's conjecture in the OEIS FORMULA section. Rebert is credited for the sequence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base 2 is the lower endpoint of the integer interval and base n − 1 the upper endpoint. Bases 1 and n are excluded by strict inequalities.",
+      "clause": "digit-sum-and-base-domain",
+      "conclusion": "The numerical quantity compared is the sum of the digits of the same n at each eligible base, and the candidate must itself lie in that domain.",
+      "definitions": "Nat.digits c n gives the base-c digits of n, whose list sum is s_c(n). The equivalent prose uses b for a generic base, with Lean reserving b for the candidate.",
+      "dependencies": "The local digitSum definition uses Mathlib.Data.Nat.Digits.Defs and the sum of the resulting digit list for each comparison.",
+      "hypotheses": "The base comparisons apply only to 1 < c < n, matching the integer base interval. In the strict smaller-base comparison c < b and b < n supply the upper bound.",
+      "nonvacuity": "Because n > 8 implies 2 < n, the interval contains base 2. Its digit sum is taken over an ordinary positional expansion in a base at least 2.",
+      "quantifiers": "The digit sum is defined pointwise at the fixed n for a base c. The global comparison ranges over every natural c meeting both base bounds.",
+      "scope_and_credit": "The digit-sum objective and the eligible bases come from Rebert's OEIS sequence name (%N), also restated in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 9 the candidate is 5 and at n = 10 it is 6, which checks both even and odd numerators and the upward direction of rounding.",
+      "clause": "ceiling-and-admissibility",
+      "conclusion": "The expression on the right side of Irvine's equality is the candidate b, and Lean explicitly requires 1 < b < n before using the extremal clauses to identify it with a(n).",
+      "definitions": "The sum n + 1 is formed in the naturals and cast to rationals before division by 2. The natural ceiling rounds that quotient upward.",
+      "dependencies": "The target imports the ordered floor and rational floor modules for the ceiling of the rational quotient and the natural comparison bounds.",
+      "hypotheses": "The common hypothesis n > 8 applies to candidate admissibility, with neither the parity of n nor the candidate's bounds assumed separately.",
+      "nonvacuity": "For the first covered input n = 9 the display evaluates to base 5, in the range from 2 through 8. The general candidate membership is explicit in the conjunction.",
+      "quantifiers": "For every n with 8 < n, the ceiling expression fixes one candidate b and the target requires both admissibility bounds at that b.",
+      "scope_and_credit": "The exact ceiling with numerator n + 1 and denominator 2 comes from Irvine's 25 March 2026 formula, interpreted with Rebert's base interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparator includes c = b by admissibility, where equality is appropriate. The comparison also covers eligible bases larger than b and excludes the endpoints 1 and n.",
+      "clause": "maximality",
+      "conclusion": "The inequality points from the competitor to the candidate, making the candidate a global maximizer over the specified base domain.",
+      "definitions": "The candidate maximizes the digit sum precisely when each eligible competitor's digit sum is at most the candidate's digit sum.",
+      "dependencies": "This comparison uses natural-number order and both digit sums are evaluated using the same Nat.digits c n definition with their corresponding bases.",
+      "hypotheses": "A competitor in this obligation must satisfy 1 < c and c < n. The outer hypothesis 8 < n and candidate admissibility govern the same n.",
+      "nonvacuity": "The interval has an eligible base for each covered n and includes b once its required membership is established. The comparison therefore characterizes an attained value.",
+      "quantifiers": "The non-strict comparison is universal over every admissible natural base c for each n in the outer quantified range.",
+      "scope_and_credit": "Maximization reflects the word “largest” in Rebert's sequence definition. Irvine identifies the particular maximizing candidate by the ceiling formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparison leaves c = b to the non-strict global comparison. A tie at a greater eligible base is compatible with the least-maximizer specification.",
+      "clause": "least-maximizer",
+      "conclusion": "Every such smaller base has strictly lower digit sum. Combined with global maximality this gives leastness, and leastness combined with maximality implies precisely this strict comparison.",
+      "definitions": "The least maximizer is the first base in increasing order whose digit sum reaches the global maximum. Any smaller equal digit sum would make that smaller base a maximizer.",
+      "dependencies": "The ordering of candidates is ordinary natural-number order, and strictness uses the same digit sums that appear in the global maximality clause.",
+      "hypotheses": "The competitor has 1 < c and c < b. The companion admissibility obligation b < n entails c < n, so these are comparisons within the original interval.",
+      "nonvacuity": "At n = 9 the candidate base is 5 and bases 2, 3, and 4 meet the smaller-base hypotheses, so the smaller-base obligation has genuine comparisons.",
+      "quantifiers": "For each allowable n the strict comparison ranges over all natural c with 1 < c < b, which are exactly the admissible bases smaller than the candidate.",
+      "scope_and_credit": "The tie rule is Rebert's choice of the smallest maximizing base. This is part of the quantity a(n) in Irvine's equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c61e9b9465fa509cea72ba96e3bf6f234e598510a3760bd09880eda6ed4debeb",
+  "repository": "lean4human/L4H-20261210-133725-F028-irvine-least-maximal-digit-sum-base",
+  "reviewer_operation": "site-review-zQOaQ6CdzrZEYjTqLIFmT4__Zl4iheNMsPHE8QoXcbA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS sequence name identifies the base range, the digit-sum objective, and the least-base tie rule. Its sole FORMULA conjecture supplies the threshold and closed form. The five clauses cover the universal input, digit sum and admissible domain, identification and admissibility of the proposed base, maximality, and exclusion of a smaller maximizer. The listed conventions at n = 1 and n = 2 fall outside n > 8. The frozen README and both decoded translations carry the same mathematical content.",
+  "source_digest": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183",
+  "target_id": "proposition"
+}
