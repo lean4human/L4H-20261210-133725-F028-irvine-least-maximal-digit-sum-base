@@ -1,3 +1,21 @@
+# Irvine’s conjecture on the least base maximizing the digit sum (OEIS A394431)
+
+## Original statement
+
+For each integer $n>8$, let $s_b(n)$ be the sum of the digits of $n$ in base $b$, where $b$ ranges over the integers with $1<b<n$. Let $a(n)$ be the smallest such base at which $s_b(n)$ attains its maximum. Prove that
+
+$$a(n)=\left\lceil\frac{n+1}{2}\right\rceil.$$
+
+## Source or original work
+
+The On-Line Encyclopedia of Integer Sequences, A394431, FORMULA. Sean A. Irvine proposed the conjecture on 25 March 2026. Jean-Marc Rebert defined the sequence on 20 March 2026.
+
+## Definitions and assumptions
+
+$n\in\mathbb{N}$ satisfies $n>8$. The admissible bases are the integers $b$ with $1<b<n$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
