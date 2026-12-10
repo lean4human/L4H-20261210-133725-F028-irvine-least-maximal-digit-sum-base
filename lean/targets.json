@@ -24,6 +24,30 @@
           "value": "参与比较的底数随 $n$ 增多，这条公式直接给出达到最大数位和的最小底数。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict n > 8 excludes n = 8, where the listed a(8) is 3 and the formula would give 5. The first covered input is n = 9. Both 1 and n are excluded as bases, and a(1) = a(2) = 1 is outside scope.",
+        "correspondence": {
+          "conclusion": "The candidate is an admissible base, every admissible base has digit sum at most that of the candidate, and every admissible base smaller than the candidate has strictly smaller digit sum.",
+          "correspondence": "The three obligations together say the candidate is the least maximizer defining a(n). In the reverse direction the least-maximizer equality gives all three obligations, including strictness below the candidate because any smaller equal value would also maximize.",
+          "definitions": "For each eligible base c, the frozen Lean term (Nat.digits c n).sum is the sum of the base-c digits of n. The candidate b is the natural-valued ceiling of the rational quotient (n+1)/2.",
+          "hypotheses": "The input is universally quantified with the strict hypothesis 8 < n. Comparisons of digit sums have c natural and 1 < c, with c < n for the global comparison and c < b for the smaller-base comparison.",
+          "reviewer": "site-review-zQOaQ6CdzrZEYjTqLIFmT4__Zl4iheNMsPHE8QoXcbA",
+          "scope": "The universal formula covers every integer n > 8 and has the same scope as the single conjecture in the OEIS entry. The positive target registers the conjectured equality for proof.",
+          "source_statement": "OEIS A394431, FORMULA (%F), gives “Conjecture: a(n) = ceiling((n+1)/2) for n>8.” The sequence name (%N) defines a(n) as the smallest base in 1 < b < n attaining the largest digit sum."
+        },
+        "dependencies": "The frozen target uses the imported Mathlib digit, natural-ceiling, and rational-floor infrastructure. The fixed TrureTuring theorem is used in the separate Solution.lean citation.",
+        "domains": "The prose integer domains and Lean natural-number domains agree under n > 8 and the strict lower bound 1 for bases. Digit sums are natural-valued and the division inside the ceiling is rational.",
+        "evidence": {
+          "audit_sha256": "6aedeb93025fc8dd6d428a95ce1fb6b5270f455a35860582e1d29ab652152bb5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c61e9b9465fa509cea72ba96e3bf6f234e598510a3760bd09880eda6ed4debeb"
+        },
+        "nonvacuity": "The base interval contains 2 for every n > 8 and is finite. At the first covered input n = 9, the proposed ceiling base is 5, inside the range. The target includes the candidate's admissibility as an obligation for every covered n.",
+        "preparer": "site-publication-91d8ce89ac339201beb0a429474f5a46a7957489",
+        "reviewer": "site-review-zQOaQ6CdzrZEYjTqLIFmT4__Zl4iheNMsPHE8QoXcbA",
+        "source_sha256": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183",
+        "target_digest": "65c9a06e891062962d781ca80872c0ebb20b2ebcece28995f0196ca122c0dbc4"
+      },
       "source": {
         "authors": [
           "Sean A. Irvine"
@@ -34,7 +58,7 @@
         "revision": "91d8ce89ac339201beb0a429474f5a46a7957489",
         "sha256": "697e050e582e3093e29f483fe158b31817a3d081e2ef646aa662831716300183"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65c9a06e891062962d781ca80872c0ebb20b2ebcece28995f0196ca122c0dbc4"
     }
   }
